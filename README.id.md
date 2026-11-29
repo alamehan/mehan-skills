@@ -8,7 +8,7 @@
   <p>
     <a href="./README.md">← English</a> · <strong>Bahasa Indonesia</strong>
     &nbsp;&nbsp;·&nbsp;&nbsp;
-    <a href="https://alamehan.github.io/mehan-skills/"><strong>🌐 Buka Live Studio</strong></a> ·
+    <a href="https://alamehan.github.io/mehan-skills/"><strong>✨ Buka Live Studio</strong></a> ·
     <a href="./SKILLS.html">SKILLS.html Offline</a> ·
     <a href="./skills">Daftar Skill</a> ·
     <a href="https://alamehan.github.io">Portfolio</a> ·
@@ -24,30 +24,29 @@
 
 ## Kenapa Mehan Skills Dibuat
 
-Setiap kali memulai proyek baru atau membuka sesi obrolan AI baru, mengulang standar kerja yang sama — bagaimana menguji ide agar bebas bias dan tidak kebablasan (*over-engineering*), memastikan UI dan kode patuh pada Design System resmi, merapikan struktur folder tanpa merusak fitur yang sudah jalan, hingga menyelaraskan seluruh dokumentasi sebelum rilis — memakan banyak waktu dan rawan melenceng kalau aturannya hanya tersimpan di riwayat chat lama.
+Setiap kali memulai proyek baru atau membuka sesi obrolan AI baru, mengulang standar kerja yang sama — bagaimana menguji ide agar bebas bias dan tidak kebablasan, memastikan tampilan dan kode patuh pada sistem desain resmi, merapikan struktur folder tanpa merusak fitur yang sudah jalan, hingga menyelaraskan seluruh dokumentasi sebelum rilis — memakan banyak waktu dan rawan melenceng kalau aturannya hanya tersimpan di riwayat obrolan lama.
 
-**Mehan Skills** merangkum alur kerja Product Design dan Product Engineering dari **[M. Raihan Rafiiful Allaam (`@alamehan`)](https://alamehan.github.io)** ke dalam **buku panduan satu file yang praktis** (`1 Skill = 1 SKILL.md`), didampingi **[Mehan Skills Studio](https://alamehan.github.io/mehan-skills/)** interaktif (tersedia juga `100%` *offline* lewat **[`SKILLS.html`](./SKILLS.html)**) yang dibangun resmi di atas **[Mehan Design System](https://alamehan.github.io/mehan-design-system/)**.
+**Mehan Skills** merangkum alur kerja Product Design dan Product Engineering dari **[M. Raihan Rafiiful Allaam (@alamehan)](https://alamehan.github.io)** ke dalam **buku panduan satu file yang praktis**, didampingi **[Mehan Skills Studio](https://alamehan.github.io/mehan-skills/)** interaktif (tersedia juga 100% offline lewat **[SKILLS.html](./SKILLS.html)**) yang dibangun resmi di atas **[Mehan Design System](https://alamehan.github.io/mehan-design-system/)**.
 
 ---
 
-## Langsung Lihat & Coba Sekarang
+## Langsung Coba Sekarang
 
 | Apa yang ingin kamu lakukan | Buka bagian ini |
 |---|---|
-| **Menjelajahi seluruh koleksi skill, mencoba simulasi Before vs. After & menyalin prompt instalasi 1-klik** | Buka **[Mehan Skills Studio (`alamehan.github.io/mehan-skills`)](https://alamehan.github.io/mehan-skills/)** *(atau klik ganda **[`SKILLS.html`](./SKILLS.html)** secara offline)* |
-| **Menguji ide tanpa bias, menggarap & melacak akar bug lewat jalur resmi, menjaga repo *evergreen*, *sync* dokumen & audit rilis `0%` memori (`playbook`)** | Buka **[`alamehan-playbook`](./skills/alamehan-playbook/SKILL.md)** |
-| **Merapikan struktur folder proyek yang berantakan tanpa bikin error** | Buka **[`alamehan-repo-tidy`](./skills/alamehan-repo-tidy/SKILL.md)** |
-| **Membuat halaman depan GitHub 2 bahasa yang ramah & beranimasi 2.5D** | Buka **[`alamehan-readme`](./skills/alamehan-readme/SKILL.md)** |
-| **Melihat standar desain UI & mesin warna OKLCH yang mentenagai Studio ini** | Kunjungi **[Mehan Design System](https://alamehan.github.io/mehan-design-system/)** · **[Portfolio](https://alamehan.github.io)** |
+| **Menjelajahi seluruh koleksi skill, mencoba simulasi Before vs. After & menyalin prompt pasang 1-klik** | Kunjungi **[alamehan.github.io/mehan-skills](https://alamehan.github.io/mehan-skills/)** |
+| **Membuka aplikasi Studio secara penuh tanpa koneksi internet** | Unduh lalu klik dua kali **[SKILLS.html](./SKILLS.html)** |
+| **Membaca atau melampirkan file panduan mandiri langsung ke ruang chat AI** | Telusuri **[folder skills](./skills)** |
+| **Melihat sistem desain UI & warna yang mentenagai Studio ini** | Kunjungi **[Mehan Design System](https://alamehan.github.io/mehan-design-system/)** ([GitHub](https://github.com/alamehan/mehan-design-system)) · **[Portfolio](https://alamehan.github.io)** |
 
 ---
 
 ## Keunggulan Utama
 
-- **Murni Satu File Utuh (`Nol Dependensi` untuk Pemakai Skill):** Setiap skill tersimpan lengkap di dalam satu file `SKILL.md` (berisi panduan, templat visual, hingga gerbang pengecekan) — menautkan folder `./skills` tidak memerlukan `npm install`.
-- **Studio Interaktif Lintas Semua Skill (`Web Live` + `SKILLS.html` Offline):** Dibangun resmi memakai `@astryxdesign/core` + `@mehan/astryx` (`Porcelain SaaS` Terang/Gelap, `ID`/`EN`, WCAG 2.2 AA), dilengkapi panggung distilasi 2.5D level vault, arena simulasi `Before vs. After` untuk seluruh skill + `Mode Panggung` (*Focus Stage*), pembaca garis besar bab otomatis, dan tautan langsung (`#skills/<slug>`, `#simulator/<slug>`).
-- **Playbook Kualitas Ideasi hingga Pra-Rilis (`alamehan-playbook`):** Cukup ketik `playbook` untuk mengakses 8 hukum inti dan 12+0 alur kerja — dari uji ide *first principles* & penyaring nilai vs. fitur sampah (*anti-bloat*), implementasi jalur resmi, debug akar masalah, cek layar responsif nyata, arsitektur *evergreen*, *sync* dokumen `git diff`, hingga audit subagen `0%` memori.
-- **Perapihan Repo Aman (`alamehan-repo-tidy`) & Dokumentasi Dwibahasa (`alamehan-readme`):** Menata ulang struktur folder kusut dengan paritas build/tes `100%` serta menyusun README Inggris + Indonesia yang hangat berfont desainer asli.
+- **Murni Satu File Utuh per Skill:** Setiap panduan tersimpan lengkap di dalam satu file Markdown berisi aturan kerja, cetakan visual, hingga langkah pengecekan — bisa langsung dipakai tanpa instalasi tambahan.
+- **Studio Interaktif Lintas Semua Skill (Web & Offline):** Jelajahi seluruh skill dalam Bahasa Indonesia atau Inggris, nyaman di mode Terang maupun Gelap, lengkap dengan daftar isi per bab dan simulasi perbandingan Before vs. After.
+- **Kualitas Produk & Rekayasa dari Hulu ke Hilir:** Memandu asisten AI menguji ide secara jujur, memisahkan nilai nyata dari fitur berlebih, membangun lewat jalur komponen resmi, melacak akar masalah, dan memeriksa rilis dengan kacamata segar.
+- **Perapihan Proyek Aman & Dokumentasi Ramah:** Menata ulang folder repositori yang kusut tanpa mematahkan aplikasi serta merancang halaman depan proyek dua bahasa dengan tipografi desainer asli.
 
 ---
 
@@ -119,4 +118,4 @@ flowchart LR
 
 ---
 
-Dirancang dan dibangun sepenuh hati oleh **[M. Raihan Rafiiful Allaam (`@alamehan`)](https://alamehan.github.io)** — *Product Designer & Product Engineer*. Dirilis di bawah [Lisensi MIT](./LICENSE) (lihat [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)).
+Dirancang dan dibangun sepenuh hati oleh **[M. Raihan Rafiiful Allaam (@alamehan)](https://alamehan.github.io)** — *Product Designer & Product Engineer*. Dirilis di bawah [Lisensi MIT](./LICENSE) (lihat [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)).

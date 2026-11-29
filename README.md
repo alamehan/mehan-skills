@@ -8,7 +8,7 @@
   <p>
     <strong>English</strong> · <a href="./README.id.md">Bahasa Indonesia →</a>
     &nbsp;&nbsp;·&nbsp;&nbsp;
-    <a href="https://alamehan.github.io/mehan-skills/"><strong>🌐 Open Live Studio</strong></a> ·
+    <a href="https://alamehan.github.io/mehan-skills/"><strong>✨ Open Live Studio</strong></a> ·
     <a href="./SKILLS.html">Offline SKILLS.html</a> ·
     <a href="./skills">Browse Skills</a> ·
     <a href="https://alamehan.github.io">Portfolio</a> ·
@@ -24,30 +24,29 @@
 
 ## Why Mehan Skills Exists
 
-Every time you start a new project or open a fresh AI chat session, repeating the same standards — how an idea should be challenged without bias, how interfaces and code should follow your official Design System end-to-end, how a messy repository should be untangled safely, or how documentation should speak clearly to both everyday readers and engineers — takes time and easily drifts when those instructions only live inside old conversations.
+Every time you start a new project or open a fresh AI chat session, repeating the same standards — how an idea should be challenged without bias, how interfaces and code should follow your official design system end to end, how a messy repository should be untangled safely, or how documentation should speak clearly to both everyday readers and engineers — takes time and easily drifts when those instructions only live inside old conversations.
 
-**Mehan Skills** turns repeatable Product Design and Product Engineering workflows by **[M. Raihan Rafiiful Allaam (`@alamehan`)](https://alamehan.github.io)** into **self-contained, single-file playbooks** (`1 Skill = 1 SKILL.md`), accompanied by an interactive **[Mehan Skills Studio](https://alamehan.github.io/mehan-skills/)** (also available `100%` offline via **[`SKILLS.html`](./SKILLS.html)**) built atop **[Mehan Design System](https://alamehan.github.io/mehan-design-system/)**.
+**Mehan Skills** turns repeatable Product Design and Product Engineering workflows by **[M. Raihan Rafiiful Allaam (@alamehan)](https://alamehan.github.io)** into **self-contained, single-file playbooks**, accompanied by an interactive **[Mehan Skills Studio](https://alamehan.github.io/mehan-skills/)** (also available 100% offline as **[SKILLS.html](./SKILLS.html)**) built atop **[Mehan Design System](https://alamehan.github.io/mehan-design-system/)**.
 
 ---
 
-## Try or Explore Right Now
+## Try It Right Now
 
 | What you want to do | Where to go |
 |---|---|
-| **Explore all skills interactively, run the Before vs. After simulator & copy 1-click setup prompts** | Open **[Mehan Skills Studio (`alamehan.github.io/mehan-skills`)](https://alamehan.github.io/mehan-skills/)** *(or double-click **[`SKILLS.html`](./SKILLS.html)** offline)* |
-| **Challenge ideas without bias, build & debug via official pipelines, keep repos evergreen, sync docs & run a `0%`-memory release audit (`playbook`)** | Open **[`alamehan-playbook`](./skills/alamehan-playbook/SKILL.md)** |
-| **Clean up a messy project folder safely without breaking anything** | Open **[`alamehan-repo-tidy`](./skills/alamehan-repo-tidy/SKILL.md)** |
-| **Create a welcoming, bilingual GitHub README with a 2.5D animated header** | Open **[`alamehan-readme`](./skills/alamehan-readme/SKILL.md)** |
-| **Explore the sibling UI & OKLCH token engine powering this Studio** | Visit **[Mehan Design System](https://alamehan.github.io/mehan-design-system/)** · **[Portfolio](https://alamehan.github.io)** |
+| **Explore every skill, compare Before vs. After responses & copy 1-click setup prompts** | Visit **[alamehan.github.io/mehan-skills](https://alamehan.github.io/mehan-skills/)** |
+| **Open the full interactive Studio offline without internet** | Download and double-click **[SKILLS.html](./SKILLS.html)** |
+| **Read or attach any standalone single-file playbook directly in AI chats** | Browse the **[skills folder](./skills)** |
+| **Explore the sibling UI & color system powering this Studio** | Visit **[Mehan Design System](https://alamehan.github.io/mehan-design-system/)** ([GitHub](https://github.com/alamehan/mehan-design-system)) · **[Portfolio](https://alamehan.github.io)** |
 
 ---
 
 ## Highlights
 
-- **One File, Complete Clarity (`Zero Dependencies` for Skills):** Every skill lives completely inside one `SKILL.md` file with all rules, visual templates, and quality gates included — cloning `./skills` requires zero `npm install`.
-- **Interactive Multi-Skill Studio (`Live Web` + Offline `SKILLS.html`):** Built officially on `@astryxdesign/core` + `@mehan/astryx` (`Porcelain SaaS` Light/Dark, `ID`/`EN`, WCAG 2.2 AA), featuring a 2.5D Vault Distillation overview, multi-skill `Before vs. After` simulator with `Focus Stage` recording mode, auto-parsed section outlines, and hash deep-linking (`#skills/<slug>`, `#simulator/<slug>`).
-- **End-to-End Engineering, UX & Release Playbooks (`alamehan-playbook`):** Type `playbook` to access 8 non-negotiable laws and 12+0 workflows covering first-principles ideation, value-vs-bloat convergence, canonical-path implementation, root-cause debugging, real-browser checks, evergreen architecture, `git diff` doc sync, and `0%`-memory release audits.
-- **Safe Repository Tidying (`alamehan-repo-tidy`) & Bilingual Documentation (`alamehan-readme`):** Untangle messy repositories with `100%` build/test parity and craft welcoming English + Indonesian front doors with embedded designer typography.
+- **One Portable File Per Skill:** Every playbook lives completely inside a single Markdown file with all rules, visual templates, and quality checks included — zero installation or external dependencies required to use the skills.
+- **Interactive Multi-Skill Studio (Web & Offline):** Browse every skill in English or Indonesian, switch between crisp Light and Dark modes, inspect section outlines, and test real Before vs. After scenarios with a clean presentation stage.
+- **End-to-End Product & Engineering Rigor:** Guides AI assistants to challenge ideas honestly, separate real user value from feature bloat, build through official design-system pipelines, trace root-cause bugs, and verify releases with fresh eyes.
+- **Safe Repo Tidying & Welcoming Documentation:** Untangles messy project folders without breaking builds or tests, and crafts warm bilingual project front doors with authentic designer typography.
 
 ---
 
@@ -119,4 +118,4 @@ flowchart LR
 
 ---
 
-Designed and built with care by **[M. Raihan Rafiiful Allaam (`@alamehan`)](https://alamehan.github.io)** — *Product Designer & Product Engineer*. Released under the [MIT License](./LICENSE) (see [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)).
+Designed and built with care by **[M. Raihan Rafiiful Allaam (@alamehan)](https://alamehan.github.io)** — *Product Designer & Product Engineer*. Released under the [MIT License](./LICENSE) (see [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)).
