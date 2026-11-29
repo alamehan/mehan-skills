@@ -1,0 +1,57 @@
+{
+  "name": "mehan-skills-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mehan Skills — Portable single-file AI agent playbooks & interactive Studio built on Mehan Design System (@alamehan).",
+  "license": "MIT",
+  "homepage": "https://alamehan.github.io/mehan-skills/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alamehan/mehan-skills.git"
+  },
+  "type": "module",
+  "packageManager": "pnpm@11.12.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build:og": "node scripts/build-og-cover.mjs",
+    "build:web": "vite build",
+    "build:singlefile": "vite build --config vite.singlefile.config.ts",
+    "build": "pnpm build:og && pnpm build:web && pnpm build:singlefile",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tests/tsconfig.json",
+    "doctor": "astryx doctor",
+    "test": "vitest run",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "verify": "pnpm build && pnpm typecheck && pnpm doctor && pnpm test:unit && pnpm test:e2e"
+  },
+  "browserslist": [
+    "Chrome >= 123",
+    "Firefox >= 120",
+    "Safari >= 17.5"
+  ],
+  "dependencies": {
+    "@astryxdesign/core": "0.7.17",
+    "@mehan/astryx": "https://github.com/alamehan/mehan-design-system/raw/main/release/mehan-astryx-1.0.0.tgz",
+    "@stylexjs/stylex": "^0.19.1",
+    "lucide-react": "^1.66.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "0.7.17",
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.64.1",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^5.0.0",
+    "playwright": "1.64.1",
+    "typescript": "^5.8.3",
+    "vite": "^8.1.3",
+    "vite-plugin-singlefile": "^2.3.0",
+    "vitest": "^3.1.3"
+  }
+}

@@ -1,0 +1,7 @@
+allowBuilds:
+  '@astryxdesign/cli': true
+  '@astryxdesign/core': true
+  esbuild: true
+
+overrides:
+  playwright-core: 1.64.1

@@ -8,7 +8,9 @@
   <p>
     <a href="./README.md">← English</a> · <strong>Bahasa Indonesia</strong>
     &nbsp;&nbsp;·&nbsp;&nbsp;
-    <a href="./skills"><strong>✨ Lihat Daftar Skill</strong></a> ·
+    <a href="https://alamehan.github.io/mehan-skills/"><strong>🌐 Buka Live Studio</strong></a> ·
+    <a href="./SKILLS.html">SKILLS.html Offline</a> ·
+    <a href="./skills">Daftar Skill</a> ·
     <a href="https://alamehan.github.io">Portfolio</a> ·
     <a href="./LICENSE">Lisensi MIT</a>
   </p>
@@ -22,9 +24,9 @@
 
 ## Kenapa Mehan Skills Dibuat
 
-Setiap kali memulai proyek baru atau membuka sesi obrolan AI baru, mengulang standar kerja yang sama — bagaimana menguji ide agar bebas bias dan tidak kebablasan (*over-engineering*), memeriksa tampilan dan alur secara tuntas, merapikan struktur folder tanpa merusak fitur yang sudah jalan, hingga menyelaraskan seluruh dokumentasi sebelum rilis — memakan banyak waktu dan rawan melenceng kalau aturannya hanya tersimpan di riwayat chat lama.
+Setiap kali memulai proyek baru atau membuka sesi obrolan AI baru, mengulang standar kerja yang sama — bagaimana menguji ide agar bebas bias dan tidak kebablasan (*over-engineering*), memastikan UI dan kode patuh pada Design System resmi, merapikan struktur folder tanpa merusak fitur yang sudah jalan, hingga menyelaraskan seluruh dokumentasi sebelum rilis — memakan banyak waktu dan rawan melenceng kalau aturannya hanya tersimpan di riwayat chat lama.
 
-**Mehan Skills** merangkum alur kerja Product Design dan Product Engineering dari **[M. Raihan Rafiiful Allaam (`@alamehan`)](https://alamehan.github.io)** ke dalam **buku panduan satu file yang praktis**. Setiap skill berdiri utuh di dalam satu file `.md` yang bisa langsung terbaca otomatis di seluruh ruang kerjamu, atau cukup dilampirkan kapan saja di chat AI pilihanmu.
+**Mehan Skills** merangkum alur kerja Product Design dan Product Engineering dari **[M. Raihan Rafiiful Allaam (`@alamehan`)](https://alamehan.github.io)** ke dalam **buku panduan satu file yang praktis** (`1 Skill = 1 SKILL.md`), didampingi **[Mehan Skills Studio](https://alamehan.github.io/mehan-skills/)** interaktif (tersedia juga `100%` *offline* lewat **[`SKILLS.html`](./SKILLS.html)**) yang dibangun resmi di atas **[Mehan Design System](https://alamehan.github.io/mehan-design-system/)**.
 
 ---
 
@@ -32,20 +34,20 @@ Setiap kali memulai proyek baru atau membuka sesi obrolan AI baru, mengulang sta
 
 | Apa yang ingin kamu lakukan | Buka bagian ini |
 |---|---|
-| **Menguji ide tanpa bias, menggarap & melacak akar bug standar produksi, menjaga repo *evergreen*, *sync* dokumen & audit rilis `0%` memori (`playbook`)** | Buka **[`alamehan-playbook`](./skills/alamehan-playbook/SKILL.md)** |
+| **Menjelajahi seluruh koleksi skill, mencoba simulasi Before vs. After & menyalin prompt instalasi 1-klik** | Buka **[Mehan Skills Studio (`alamehan.github.io/mehan-skills`)](https://alamehan.github.io/mehan-skills/)** *(atau klik ganda **[`SKILLS.html`](./SKILLS.html)** secara offline)* |
+| **Menguji ide tanpa bias, menggarap & melacak akar bug lewat jalur resmi, menjaga repo *evergreen*, *sync* dokumen & audit rilis `0%` memori (`playbook`)** | Buka **[`alamehan-playbook`](./skills/alamehan-playbook/SKILL.md)** |
 | **Merapikan struktur folder proyek yang berantakan tanpa bikin error** | Buka **[`alamehan-repo-tidy`](./skills/alamehan-repo-tidy/SKILL.md)** |
 | **Membuat halaman depan GitHub 2 bahasa yang ramah & beranimasi 2.5D** | Buka **[`alamehan-readme`](./skills/alamehan-readme/SKILL.md)** |
-| **Melihat karya produk, design system & studi kasus `@alamehan` lainnya** | Kunjungi **[alamehan.github.io](https://alamehan.github.io)** |
+| **Melihat standar desain UI & mesin warna OKLCH yang mentenagai Studio ini** | Kunjungi **[Mehan Design System](https://alamehan.github.io/mehan-design-system/)** · **[Portfolio](https://alamehan.github.io)** |
 
 ---
 
 ## Keunggulan Utama
 
-- **Cukup Satu File Utuh:** Setiap skill tersimpan lengkap di dalam satu file `SKILL.md` (berisi panduan, cetakan visual, hingga daftar pengecekan akhir) tanpa tercecer ke banyak file tambahan.
-- **Playbook Kualitas Ideasi hingga Pra-Rilis (`alamehan-playbook`):** Cukup ketik `playbook` (atau sampaikan maksudmu seperti biasa) untuk memilih dari 12 situasi manusiawi — mulai dari uji ide *first principles* & rem anti-*over-engineering*, lacak akar bug/lag, cek layar Desktop/Mobile nyata, arsitektur *evergreen*, *sync* dokumen via `git diff`, hingga audit sesi baru `0%` memori.
-- **Perapihan Repo Tanpa Waswas (`alamehan-repo-tidy`):** Memandu AI mengenali jalur penting lebih dulu, merapikan skrip dan folder yang kusut, memperbarui seluruh tautan kode yang ikut pindah, lalu memastikan aplikasi tetap berjalan mulus.
-- **Dokumentasi Ramah Semua Kalangan (`alamehan-readme`):** Menyusun cerita pembuka yang jernih dengan tipografi desainer asli (`Bricolage Grotesque` + `Figtree` + `Geist Mono`), deskripsi *GitHub About* + *Topics* siap salin, serta panduan teknis developer di dalam laci lipat.
-- **Fleksibel di Semua Alat AI:** Bisa dipasang otomatis secara global di Antigravity, maupun dilampirkan manual sebagai 1 file `.md` di Claude, ChatGPT, Cursor, atau Codex.
+- **Murni Satu File Utuh (`Nol Dependensi` untuk Pemakai Skill):** Setiap skill tersimpan lengkap di dalam satu file `SKILL.md` (berisi panduan, templat visual, hingga gerbang pengecekan) — menautkan folder `./skills` tidak memerlukan `npm install`.
+- **Studio Interaktif Lintas Semua Skill (`Web Live` + `SKILLS.html` Offline):** Dibangun resmi memakai `@astryxdesign/core` + `@mehan/astryx` (`Porcelain SaaS` Terang/Gelap, `ID`/`EN`, WCAG 2.2 AA), dilengkapi panggung distilasi 2.5D level vault, arena simulasi `Before vs. After` untuk seluruh skill + `Mode Panggung` (*Focus Stage*), pembaca garis besar bab otomatis, dan tautan langsung (`#skills/<slug>`, `#simulator/<slug>`).
+- **Playbook Kualitas Ideasi hingga Pra-Rilis (`alamehan-playbook`):** Cukup ketik `playbook` untuk mengakses 8 hukum inti dan 12+0 alur kerja — dari uji ide *first principles* & penyaring nilai vs. fitur sampah (*anti-bloat*), implementasi jalur resmi, debug akar masalah, cek layar responsif nyata, arsitektur *evergreen*, *sync* dokumen `git diff`, hingga audit subagen `0%` memori.
+- **Perapihan Repo Aman (`alamehan-repo-tidy`) & Dokumentasi Dwibahasa (`alamehan-readme`):** Menata ulang struktur folder kusut dengan paritas build/tes `100%` serta menyusun README Inggris + Indonesia yang hangat berfont desainer asli.
 
 ---
 
@@ -54,13 +56,15 @@ Setiap kali memulai proyek baru atau membuka sesi obrolan AI baru, mengulang sta
 <details>
 <summary><strong>🛠️ Cara Pasang Cepat — Aktif Otomatis Global &amp; Lampiran Manual</strong></summary>
 
-### Cara 1 · Aktif Otomatis di Semua Proyek Lokal (Antigravity / Gemini)
-Kloning repositori ini satu kali, lalu hubungkan folder `./skills` ke `~/.gemini/config/skills` agar seluruh skill otomatis aktif di setiap proyekmu:
+### Cara 1 · Aktif Otomatis di Semua Proyek Lokal (Antigravity, Claude Code, Cursor)
+Salin prompt instalasi 1-klik dari **[Mehan Skills Studio](https://alamehan.github.io/mehan-skills/#setup)**, atau kloning repositori ini satu kali lalu hubungkan `./skills` ke folder skill global asisten AI-mu (`~/.gemini/config/skills` untuk Antigravity, `~/.claude/skills` untuk Claude Code, atau `~/.cursor/skills` untuk Cursor):
 
 ```powershell
 # Windows PowerShell (tanpa perlu akses Administrator)
 git clone https://github.com/alamehan/mehan-skills.git
 cd mehan-skills
+
+# Antigravity (~/.gemini/config/skills) — atau ganti ke ~/.claude/skills / ~/.cursor/skills
 New-Item -ItemType Directory -Force -Path "$HOME\.gemini\config" | Out-Null
 New-Item -ItemType Junction -Path "$HOME\.gemini\config\skills" -Target "$PWD\skills"
 ```
@@ -69,46 +73,50 @@ New-Item -ItemType Junction -Path "$HOME\.gemini\config\skills" -Target "$PWD\sk
 # macOS / Linux
 git clone https://github.com/alamehan/mehan-skills.git
 cd mehan-skills
+
+# Antigravity (~/.gemini/config/skills) — atau ganti ke ~/.claude/skills / ~/.cursor/skills
 mkdir -p "$HOME/.gemini/config"
 ln -sfn "$PWD/skills" "$HOME/.gemini/config/skills"
 ```
 
 ### Cara 2 · Lampirkan Manual 1 File (Claude Web, ChatGPT, Cursor, Codex)
-Lampirkan langsung 1 file `SKILL.md` dari folder [`skills/`](./skills) bersama repositori targetmu, lalu minta AI menjalankan panduannya.
+Lampirkan langsung 1 file `SKILL.md` dari folder [`skills/`](./skills) (atau salin dalam 1 klik lewat [Mehan Skills Studio](https://alamehan.github.io/mehan-skills/)) bersama repositori targetmu.
 
 </details>
 
 <details>
-<summary><strong>🏗️ Katalog Skill, Peta Arsitektur &amp; Struktur Folder</strong></summary>
+<summary><strong>🏗️ Katalog Skill, Arsitektur Studio &amp; Struktur Folder</strong></summary>
 
 ```mermaid
 flowchart LR
-  vault["mehan-skills<br/>Gudang Skill Satu-File"] --> play["skills/alamehan-playbook/SKILL.md"]
-  vault --> tidy["skills/alamehan-repo-tidy/SKILL.md"]
-  vault --> rdm["skills/alamehan-readme/SKILL.md"]
-  play --> global["~/.gemini/config/skills<br/>(Aktif Otomatis Global)"]
-  tidy --> global
-  rdm --> global
+  skills["skills/*/SKILL.md<br/>Gudang Skill Satu-File"] --> global["~/.gemini/config/skills<br/>(Aktif Otomatis Global)"]
+  skills --> loader["vite-skills-plugin.ts<br/>(virtual:mehan-skills)"]
+  ds["@astryxdesign/core + @mehan/astryx<br/>(Mehan Design System)"] --> studio["src/<br/>Mehan Skills Studio"]
+  loader --> studio
+  studio --> web["dist/<br/>GitHub Pages"]
+  studio --> single["SKILLS.html<br/>100% Offline Satu-File"]
 ```
 
 | Jalur | Peran |
 |---|---|
-| [`skills/alamehan-playbook/SKILL.md`](./skills/alamehan-playbook/SKILL.md) | Suite 12 playbook universal untuk uji ide bebas bias, debug akar masalah, cek layar responsif nyata, arsitektur *evergreen*, *sync* dokumen `git diff`, & audit rilis `0%` memori (`playbook`). |
+| [`skills/alamehan-playbook/SKILL.md`](./skills/alamehan-playbook/SKILL.md) | Suite 8 hukum inti & 12+0 alur kerja untuk uji ide bebas bias, kepatuhan jalur resmi, debug akar masalah, cek layar responsif nyata, arsitektur *evergreen*, *sync* dokumen `git diff`, & audit rilis `0%` memori (`playbook`). |
 | [`skills/alamehan-repo-tidy/SKILL.md`](./skills/alamehan-repo-tidy/SKILL.md) | Panduan merapikan struktur repositori secara menyeluruh dengan pelacakan referensi dan pembuktian build/tes. |
 | [`skills/alamehan-readme/SKILL.md`](./skills/alamehan-readme/SKILL.md) | Cetakan banner SVG 2.5D `Porcelain SaaS` berfont desainer asli, kalimat *GitHub About*, dan standar kesetaraan 2 bahasa (`EN`/`ID`). |
-| [`assets/`](./assets) | Banner panggung SVG 2.5D `@alamehan` bertema `Porcelain SaaS` versi Gelap dan Terang. |
-| [`AGENTS.md`](./AGENTS.md) | Aturan baku penambahan skill baru (`1 Skill = 1 SKILL.md`, path universal, dan sinkronisasi katalog 2 bahasa). |
+| [`SKILLS.html`](./SKILLS.html) | Peluncur Studio interaktif satu-file `100%` *offline* (kembaran simetris `STUDIO.html` di `mehan-design-system`). |
+| [`src/`](./src) & [`vite-skills-plugin.ts`](./vite-skills-plugin.ts) | Kode sumber Studio resmi `@astryxdesign/core` + `@mehan/astryx` & pemuat otomatis `skills/*/SKILL.md`. |
+| [`tests/`](./tests) | Tes unit paritas katalog & kebersihan publik (Vitest) + tes visual & aksesibilitas WCAG 2.2 AA Playwright (`chromium` & `webkit`). |
+| [`CLAUDE.md`](./CLAUDE.md) & [`AGENTS.md`](./AGENTS.md) | Pipeline verifikasi (`pnpm verify`) dan 3 aturan baku penulisan skill. |
 
 </details>
 
 <details>
-<summary><strong>🧭 Aturan Penulisan Skill &amp; Batasan Desain</strong></summary>
+<summary><strong>🧭 Pengembangan Studio &amp; Aturan Penambahan Skill</strong></summary>
 
-- **Murni 1 File per Skill:** Seluruh cetakan dan daftar periksa disertakan langsung di dalam `skills/<slug>/SKILL.md` agar tidak pernah rusak saat dibagikan atau dilampirkan ke chat web.
-- **Bebas Path Spesifik Perangkat:** Semua contoh perintah memakai `$PWD` dan `$HOME` agar berjalan seragam di Windows, macOS, dan Linux. Baca [`AGENTS.md`](./AGENTS.md) saat ingin menambah skill baru.
+- **Tambah Skill Baru Tanpa Ribet (*Zero-Drift*):** Buat `skills/<slug-baru>/SKILL.md`, cantumkan di `README.md` & `README.id.md`, lalu jalankan `pnpm verify` — `virtual:mehan-skills` otomatis menampilkannya di seluruh tampilan Studio dan tes.
+- **Bebas Path Spesifik Perangkat:** Semua contoh perintah memakai `$PWD` dan `$HOME`. Lihat [`AGENTS.md`](./AGENTS.md) dan [`CLAUDE.md`](./CLAUDE.md) untuk panduan lengkap.
 
 </details>
 
 ---
 
-Dirancang dan dibangun sepenuh hati oleh **[M. Raihan Rafiiful Allaam (`@alamehan`)](https://alamehan.github.io)** — *Product Designer & Product Engineer*. Dirilis di bawah [Lisensi MIT](./LICENSE).
+Dirancang dan dibangun sepenuh hati oleh **[M. Raihan Rafiiful Allaam (`@alamehan`)](https://alamehan.github.io)** — *Product Designer & Product Engineer*. Dirilis di bawah [Lisensi MIT](./LICENSE) (lihat [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)).

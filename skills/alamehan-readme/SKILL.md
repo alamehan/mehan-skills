@@ -38,7 +38,7 @@ Inspect the repository's existing `README.md` and codebase tests/readers before 
 
 - **Mode A · Self-Contained README (Default for Fresh or Standalone Repos):**
   Place the human narrative in the open top half and put 100% of developer documentation inside the 3 `<details>` accordions in `README.md` and `README.id.md`.
-- **Mode B · Two-Door Preservation (Mandatory When Existing `README.md` Is a Deep >150-Line Manual or Read by In-App Tooling/Tests, e.g. `portfolio-v5`):**
+- **Mode B · Two-Door Preservation (Mandatory When Existing `README.md` Is a Deep >150-Line Manual or Read by In-App Tooling/Tests, e.g. a large monorepo or multi-tool workspace):**
   **Never discard existing engineering depth!**
   1. Preserve 100% of the original technical `README.md` verbatim inside `docs/SYSTEM-OVERVIEW.md` (updating any internal doc-reader or test pointers expecting raw-HTML-free Markdown to target `docs/SYSTEM-OVERVIEW.md`).
   2. Author root `README.md` + `README.id.md` as the welcoming public front door, with its `<details>` developer drawers linking prominently to `[Complete System & Replication Manual →](./docs/SYSTEM-OVERVIEW.md)`.
