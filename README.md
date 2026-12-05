@@ -101,6 +101,7 @@ flowchart LR
 | [`skills/alamehan-playbook/SKILL.md`](./skills/alamehan-playbook/SKILL.md) | Universal 8-law, 12+0 workflow engineering, UX, canonical-path, visual/responsive, synthesis, evergreen, `git diff` doc-sync, and `0%`-memory release sign-off suite (`playbook`). |
 | [`skills/alamehan-repo-tidy/SKILL.md`](./skills/alamehan-repo-tidy/SKILL.md) | Non-destructive repository untangling, symmetric folder grouping, blast-radius reference tracing, and build/test parity verification. |
 | [`skills/alamehan-readme/SKILL.md`](./skills/alamehan-readme/SKILL.md) | Adaptive `Porcelain SaaS` 2.5D kinetic `@alamehan` SVG templates (with embedded designer fonts), GitHub About hook, and progressive `EN`/`ID` README rules. |
+| [`skills/alamehan-explainer/SKILL.md`](./skills/alamehan-explainer/SKILL.md) | Universal 20-second bilingual Product Story, verbatim `## Original Itch` archival, & static split-contrast schematic standard (`hierarchy`, `pipeline`, `hub`) with `ST0–ST6` brevity and evergreen gates. |
 | [`SKILLS.html`](./SKILLS.html) | Self-contained `100%` offline single-file interactive `Mehan Skills Studio` (twin to `STUDIO.html` in `mehan-design-system`). |
 | [`src/`](./src) & [`vite-skills-plugin.ts`](./vite-skills-plugin.ts) | Official `@astryxdesign/core` + `@mehan/astryx` Studio source & dynamic `skills/*/SKILL.md` virtual module loader. |
 | [`tests/`](./tests) | Vitest `1:1` skill bijection & hygiene locks + Playwright (`chromium` & `webkit`) + `axe-core` WCAG 2.2 AA E2E suite. |

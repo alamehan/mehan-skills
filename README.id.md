@@ -101,6 +101,7 @@ flowchart LR
 | [`skills/alamehan-playbook/SKILL.md`](./skills/alamehan-playbook/SKILL.md) | Suite 8 hukum inti & 12+0 alur kerja untuk uji ide bebas bias, kepatuhan jalur resmi, debug akar masalah, cek layar responsif nyata, arsitektur *evergreen*, *sync* dokumen `git diff`, & audit rilis `0%` memori (`playbook`). |
 | [`skills/alamehan-repo-tidy/SKILL.md`](./skills/alamehan-repo-tidy/SKILL.md) | Panduan merapikan struktur repositori secara menyeluruh dengan pelacakan referensi dan pembuktian build/tes. |
 | [`skills/alamehan-readme/SKILL.md`](./skills/alamehan-readme/SKILL.md) | Cetakan banner SVG 2.5D `Porcelain SaaS` berfont desainer asli, kalimat *GitHub About*, dan standar kesetaraan 2 bahasa (`EN`/`ID`). |
+| [`skills/alamehan-explainer/SKILL.md`](./skills/alamehan-explainer/SKILL.md) | Standar *Product Story* dua bahasa 20 detik, arsip kata demi kata `## Original Itch`, & diagram skematik kontras statis (`hierarchy`, `pipeline`, `hub`) dengan gerbang kepadatan dan *evergreen* `ST0–ST6`. |
 | [`SKILLS.html`](./SKILLS.html) | Peluncur Studio interaktif satu-file `100%` *offline* (kembaran simetris `STUDIO.html` di `mehan-design-system`). |
 | [`src/`](./src) & [`vite-skills-plugin.ts`](./vite-skills-plugin.ts) | Kode sumber Studio resmi `@astryxdesign/core` + `@mehan/astryx` & pemuat otomatis `skills/*/SKILL.md`. |
 | [`tests/`](./tests) | Tes unit paritas katalog & kebersihan publik (Vitest) + tes visual & aksesibilitas WCAG 2.2 AA Playwright (`chromium` & `webkit`). |
