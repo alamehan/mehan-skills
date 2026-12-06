@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import {chromium} from '@playwright/test';
@@ -18,11 +19,32 @@ const bricolageUri = readFontDataUri('bricolage-grotesque-latin-opsz-normal.woff
 const figtreeUri = readFontDataUri('figtree-latin-wght-normal.woff2');
 const geistMonoUri = readFontDataUri('geist-mono-latin-600-normal.woff2');
 
-const skillSlugs = fs
-  .readdirSync(skillsDir, {withFileTypes: true})
-  .filter(d => d.isDirectory() && !d.name.startsWith('.'))
-  .map(d => d.name)
-  .sort();
+function listTrackedSkillSlugs() {
+  if (fs.existsSync(path.join(rootDir, '.git'))) {
+    try {
+      const out = execFileSync('git', ['ls-files', '-z', '--cached', '--', 'skills/*/SKILL.md'], {
+        cwd: rootDir,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+        windowsHide: true,
+      });
+      const tracked = out
+        .split('\0')
+        .map(s => /^skills\/([^/]+)\/SKILL\.md$/.exec(s.replace(/\\/g, '/').trim())?.[1])
+        .filter(slug => slug && !slug.startsWith('.') && fs.existsSync(path.join(skillsDir, slug, 'SKILL.md')));
+      if (tracked.length > 0) return [...new Set(tracked)].sort();
+    } catch {
+      // Fallback below
+    }
+  }
+  return fs
+    .readdirSync(skillsDir, {withFileTypes: true})
+    .filter(d => d.isDirectory() && !d.name.startsWith('.'))
+    .map(d => d.name)
+    .sort();
+}
+
+const skillSlugs = listTrackedSkillSlugs();
 
 const shownSlugs = skillSlugs.slice(0, 3);
 const extraCount = skillSlugs.length - shownSlugs.length;

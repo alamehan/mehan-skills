@@ -1,3 +1,4 @@
+import {execFileSync} from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -172,17 +173,46 @@ export function parseSkillMarkdown(slug: string, rawInput: string): ParsedSkillR
   };
 }
 
-export function loadSkillsVaultFromDisk(repoRoot: string): SkillsVaultPayload {
+export function listCanonicalSkillSlugs(repoRoot: string): string[] {
   const skillsRoot = path.join(repoRoot, 'skills');
   if (!fs.existsSync(skillsRoot)) {
     throw new Error(`Missing skills directory at ${skillsRoot}`);
   }
 
-  const slugs = fs
+  if (fs.existsSync(path.join(repoRoot, '.git'))) {
+    try {
+      const out = execFileSync('git', ['ls-files', '-z', '--cached', '--', 'skills/*/SKILL.md'], {
+        cwd: repoRoot,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+        windowsHide: true,
+      });
+      const tracked = new Set<string>();
+      for (const entry of out.split('\0')) {
+        const clean = entry.replace(/\\/g, '/').trim();
+        const m = /^skills\/([^/]+)\/SKILL\.md$/.exec(clean);
+        if (m && !m[1].startsWith('.') && fs.existsSync(path.join(skillsRoot, m[1], 'SKILL.md'))) {
+          tracked.add(m[1]);
+        }
+      }
+      if (tracked.size > 0) {
+        return [...tracked].sort();
+      }
+    } catch {
+      // Fall back to filesystem scan when git binary is unavailable
+    }
+  }
+
+  return fs
     .readdirSync(skillsRoot, {withFileTypes: true})
     .filter(d => d.isDirectory() && !d.name.startsWith('.'))
     .map(d => d.name)
     .sort();
+}
+
+export function loadSkillsVaultFromDisk(repoRoot: string): SkillsVaultPayload {
+  const skillsRoot = path.join(repoRoot, 'skills');
+  const slugs = listCanonicalSkillSlugs(repoRoot);
 
   const skills = slugs.map(slug => {
     const skillPath = path.join(skillsRoot, slug, 'SKILL.md');

@@ -249,7 +249,9 @@ export function SkillsExplorerView({
                         className={`ms-outline-item is-h${h.level}`}
                       >
                         <span className="studio-mono-pill">{marker}</span>
-                        <span>{h.text}</span>
+                        <span>
+                          {isId && activeMeta.outlineId[i] ? activeMeta.outlineId[i] : h.text}
+                        </span>
                       </div>
                     );
                   })}

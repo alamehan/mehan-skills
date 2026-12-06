@@ -81,8 +81,8 @@ export function OverviewView({
 
               <Text color="secondary">
                 {isId
-                  ? 'Kumpulan file SKILL.md siap pakai yang mengajari asisten AI cara menguji ide secara jujur tanpa menjilat, membangun fitur mengikuti Design System proyek, merapikan folder kusut tanpa merusak build, dan menulis README dua bahasa yang jernih.'
-                  : 'Ready-to-use SKILL.md files that teach your AI assistant how to challenge ideas honestly, build through official Design Systems, untangle messy repos without breaking builds, and write welcoming bilingual READMEs.'}
+                  ? 'Kumpulan file SKILL.md siap pakai yang memandu asisten AI menguji ide secara jujur tanpa menjilat, membangun fitur mengikuti Design System resmi, merapikan folder kusut tanpa merusak build, hingga menyusun cerita produk 20 detik dan README dua bahasa yang jernih.'
+                  : 'Ready-to-use SKILL.md files that guide your AI assistant to challenge ideas honestly, build through official Design Systems, untangle messy repos without breaking builds, and craft 20-second product stories & welcoming bilingual READMEs.'}
               </Text>
 
               <HStack gap={2} wrap="wrap" vAlign="center">

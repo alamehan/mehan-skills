@@ -409,26 +409,26 @@ function VaultSceneForgeDiorama({
 
       <g className="mhsf-pill-crafted">
         <rect
-          x="508"
+          x="500"
           y="140.5"
-          width="112"
+          width="128"
           height="24"
           rx="12"
           style={{fill: 'var(--sf-accent-lip)'}}
         />
         <rect
-          x="508"
+          x="500"
           y="137"
-          width="112"
+          width="128"
           height="24"
           rx="12"
           style={{fill: 'var(--sf-accent)'}}
           stroke="#ffffff"
           strokeWidth="1.2"
         />
-        <circle cx="523" cy="149" r="3.6" fill="#4ade80" />
+        <circle cx="515" cy="149" r="3.6" fill="#4ade80" />
         <text
-          x="569"
+          x="571"
           y="153"
           textAnchor="middle"
           fill="#ffffff"

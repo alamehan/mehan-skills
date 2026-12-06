@@ -5,6 +5,7 @@ import {pathToFileURL} from 'node:url';
 import AxeBuilder from '@axe-core/playwright';
 import {expect, test, type Page} from '@playwright/test';
 
+import {CURATED_SKILL_META} from '../../src/data/skillShowcaseMeta.ts';
 const repoRoot = path.resolve(import.meta.dirname, '../..');
 const skillsHtmlPath = path.join(repoRoot, 'SKILLS.html');
 const skillsFileUrl = pathToFileURL(skillsHtmlPath).href;
@@ -88,6 +89,21 @@ test.describe('SKILLS.html — Official Mehan Design System Vault, Multi-Skill S
       });
       await assertCleanAxe(page, 'Light ID Overview');
     }
+
+    // 1b. Verify EVERY curated skill renders translated Bahasa Indonesia copy in ID mode (zero raw English fallback)
+    for (const meta of Object.values(CURATED_SKILL_META)) {
+      await page.goto(`${skillsFileUrl}#skills/${meta.slug}`, {waitUntil: 'load'});
+      await expect(page.getByText(meta.shortTitle.id, {exact: true})).toBeVisible();
+      await expect(page.getByText(meta.summary.id, {exact: true})).toBeVisible();
+      await expect(page.getByText(meta.pillarsTitle.id, {exact: true})).toBeVisible();
+      if (browserName === 'chromium' && meta.slug === 'alamehan-explainer') {
+        await page.screenshot({
+          path: path.join(shotDir, 'skills-studio-explainer-id-light-1366.png'),
+        });
+        await assertCleanAxe(page, 'Light ID Skills Explorer (alamehan-explainer)');
+      }
+    }
+    await page.goto(`${skillsFileUrl}#overview`, {waitUntil: 'load'});
 
     // 2. Switch to English + Dark mode and verify WCAG 2.2 AA
     await page.getByText('EN', {exact: true}).click();

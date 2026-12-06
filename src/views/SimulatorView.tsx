@@ -117,9 +117,9 @@ function ArenaStageBody({
                   </div>
                   {msg.badges && msg.badges.length > 0 && (
                     <div className="ms-chat-badges">
-                      {msg.badges.map(b => (
-                        <span key={b} className="ms-chat-badge">
-                          {`✓ ${b}`}
+                      {msg.badges.map((b, bIdx) => (
+                        <span key={`${b.en}-${bIdx}`} className="ms-chat-badge">
+                          {`✓ ${b[lang]}`}
                         </span>
                       ))}
                     </div>

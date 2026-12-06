@@ -10,7 +10,7 @@ export interface ChatReplayMessage {
   role: BiText;
   text: BiText;
   tone: 'user-raw' | 'user-cmd' | 'ai-bad' | 'ai-good';
-  badges?: string[];
+  badges?: BiText[];
 }
 
 export interface SimulatorScenario {
@@ -38,10 +38,11 @@ export interface SkillShowcaseMeta {
   whenToUse: BiText;
   pillarsTitle: BiText;
   pillars: SkillHighlightCard[];
+  outlineId: string[];
   scenarios: SimulatorScenario[];
 }
 
-const CURATED_SKILL_META: Record<string, SkillShowcaseMeta> = {
+export const CURATED_SKILL_META: Record<string, SkillShowcaseMeta> = {
   'alamehan-playbook': {
     slug: 'alamehan-playbook',
     badgeVariant: 'info',
@@ -112,6 +113,27 @@ const CURATED_SKILL_META: Record<string, SkillShowcaseMeta> = {
         },
       },
     ],
+    outlineId: [
+      '1. Fondasi Utama — 8 Hukum Kerja Non-Nego',
+      '2. Adaptasi Proyek Otomatis & Menu Ramah Manusia',
+      '2.1 Deteksi Otomatis Stack, Ranah & Jalur Resmi Proyek',
+      '2.2 Aturan Rute (Jalur Cepat Langsung vs. Menu "playbook")',
+      '3. 12 Playbook Universal (Kontrak Eksekusi)',
+      'Playbook 1 · Uji Solusi First-Principles Bebas Bias',
+      'Playbook 2 · Poles Iteratif & Rem Titik Optimal (Anti-Bloat)',
+      'Playbook 3 · Cetak Biru Eksekusi & Audit Risiko',
+      'Playbook 4 · Implementasi Standar Produksi & Jalur Resmi',
+      'Playbook 5 · Lacak Akar Bug, Performa & Kunci Pengaman Hulu',
+      'Playbook 6 · Evaluasi Kejelasan 5 Detik & Ergonomi',
+      'Playbook 7 · Verifikasi Layar Nyata, Tema Terang/Gelap & Responsif',
+      'Playbook 8 · Sintesis Banyak Sumber & Poles Editorial',
+      'Playbook 9 · Sapu Bersih Sisa Iterasi & Kabel Kusut',
+      'Playbook 10 · Teks Evergreen & Arsitektur Minim Rawat',
+      'Playbook 11 · Selaraskan Dokumentasi dari Perubahan Nyata (git diff)',
+      'Playbook 12 · Audit Segar 0% Memori & Tanda Tangan Rilis',
+      'Paket 0 · Sapuan Penutupan Pra-Rilis Sekali Jalan',
+      '4. Protokol Subagen 0% Memori & Triase Bukti',
+    ],
     scenarios: [
       {
         id: 'pb-idea',
@@ -169,7 +191,11 @@ const CURATED_SKILL_META: Record<string, SkillShowcaseMeta> = {
               en: '0 files edited. Dual-mode switch rejected as Bloat: keep one plain-language primary view and tuck technical details inside progressive disclosures — zero duplicate copy maintenance.',
               id: '0 file disentuh. Sakelar ganda ditolak sebagai Bloat: pertahankan satu tampilan utama yang jernih dan simpan detail teknis di laci lipat — nol biaya rawat ganda.',
             },
-            badges: ['Anti-Bias', 'Value vs. Bloat Filter', '0 File Edits'],
+            badges: [
+              {en: 'Anti-Bias', id: 'Bebas Bias'},
+              {en: 'Value vs. Bloat Filter', id: 'Saringan Nilai vs. Bloat'},
+              {en: '0 File Edits', id: '0 Edit File'},
+            ],
           },
         ],
       },
@@ -221,7 +247,10 @@ const CURATED_SKILL_META: Record<string, SkillShowcaseMeta> = {
               en: 'Zero raw workarounds allowed. Traces the exact root cause in the upstream source, adds a permanent regression test so it never recurs, and builds strictly with official Design System components.',
               id: 'Dilarang melompati jalur resmi. Melacak akar masalah langsung di sumber hulu, mengunci tes regresi permanen agar tak terulang, dan merender murni memakai komponen resmi Design System.',
             },
-            badges: ['Official Pipeline Only', 'Upstream Regression Lock'],
+            badges: [
+              {en: 'Official Pipeline Only', id: 'Murni Jalur Resmi'},
+              {en: 'Upstream Regression Lock', id: 'Kunci Regresi Hulu'},
+            ],
           },
         ],
       },
@@ -273,7 +302,13 @@ const CURATED_SKILL_META: Record<string, SkillShowcaseMeta> = {
               en: 'Renders real Desktop & 375px Mobile browsers (Light/Dark), purges iteration leftovers, locks evergreen copy, syncs every doc from live git diff, and passes an isolated 0%-memory subagent audit.',
               id: 'Merender browser nyata Desktop & Mobile 375px (Terang/Gelap), menyapu sisa iterasi, mengunci teks evergreen, menyamakan seluruh dokumen dari git diff nyata, dan lulus audit subagen 0% memori.',
             },
-            badges: ['#7 Visual QA', '#9 Clean Slate', '#10 Evergreen', '#11 Doc Sync', '#12 0%-Memory'],
+            badges: [
+              {en: '#7 Visual QA', id: '#7 Cek Layar Nyata'},
+              {en: '#9 Clean Slate', id: '#9 Sapu Bersih'},
+              {en: '#10 Evergreen', id: '#10 Teks Awet'},
+              {en: '#11 Doc Sync', id: '#11 Selaras Dokumen'},
+              {en: '#12 0%-Memory', id: '#12 Audit 0% Memori'},
+            ],
           },
         ],
       },
@@ -350,6 +385,19 @@ const CURATED_SKILL_META: Record<string, SkillShowcaseMeta> = {
         },
       },
     ],
+    outlineId: [
+      'Mandat Utama — Struktur Rapi Tanpa Memutus Kabel Apa Pun',
+      'Tahap 1 — Kunci Kontrak Jalur & Entrypoint Sakral Lebih Dulu',
+      'Tahap 2 — Rekam Kondisi Awal Sebelum Perapihan',
+      'Tahap 3 — 6 Operasi Perapihan Terukur',
+      '1. Bersihkan Permukaan Root Repositori',
+      '2. Urai Ketergantungan Silang yang Kusut',
+      '3. Penataan Simetris Folder Kode & Pengujian',
+      '4. Lacak Menyeluruh Seluruh Impor & Tautan Terdampak',
+      '5. Seragamkan Skrip Perintah, CLI & Metadata',
+      '6. Pasang Pengunci Otomatis Integritas Struktur',
+      'Tahap 4 — Gerbang Pembuktian 100% Build & Tes Pasca-Rapi',
+    ],
     scenarios: [
       {
         id: 'tidy-monorepo',
@@ -399,7 +447,11 @@ const CURATED_SKILL_META: Record<string, SkillShowcaseMeta> = {
               en: 'Locks framework entrypoints & public exports first, groups scripts/assets cleanly, updates every import + CI workflow + README link atomically, and passes full build & test gates.',
               id: 'Mengunci entrypoint framework & ekspor publik lebih dulu, merapikan folder skrip/aset, memperbarui seluruh impor + CI + tautan README sekaligus, dan lulus penuh semua tes.',
             },
-            badges: ['Contract Lock', 'Blast-Radius Trace', '100% Parity'],
+            badges: [
+              {en: 'Contract Lock', id: 'Kunci Kontrak'},
+              {en: 'Blast-Radius Trace', id: 'Lacak Impor Utuh'},
+              {en: '100% Parity', id: '100% Paritas Hijau'},
+            ],
           },
         ],
       },
@@ -476,6 +528,17 @@ const CURATED_SKILL_META: Record<string, SkillShowcaseMeta> = {
         },
       },
     ],
+    outlineId: [
+      '1. Identitas Inti — Estetika Porcelain SaaS & Cerita Manusia di Awal',
+      '2. Aturan Cerdas README Eksisting (Mode A vs. Mode B)',
+      '3. Cetak Biru Banner SVG Gerak 2.5D Porcelain SaaS (920×236)',
+      'Struktur Baku SVG Porcelain SaaS (Mode Gelap & Terang)',
+      '4. Struktur Halaman V3 (README.md & README.id.md)',
+      'Bagian 1 · Lapisan Pembaca Umum (Tanpa Blok Kode di Paruh Atas)',
+      'Bagian 2 · Laci Lipat Teknis Developer (<details>)',
+      'Bagian 3 · Penutup Hangat Khas @alamehan',
+      '5. Daftar Periksa Verifikasi Wajib',
+    ],
     scenarios: [
       {
         id: 'readme-upgrade',
@@ -525,7 +588,152 @@ const CURATED_SKILL_META: Record<string, SkillShowcaseMeta> = {
               en: 'Generates Light & Dark 2.5D kinetic SVG headers with embedded fonts, copy-ready GitHub About + Topics, human-first EN & ID narratives, collapsible developer architecture drawers, and 100% verified links.',
               id: 'Menghasilkan banner SVG gerak 2.5D Terang/Gelap berfont tertanam, GitHub About + Topics siap salin, cerita EN & ID yang ramah pembaca, laci arsitektur developer, dan 100% tautan terverifikasi.',
             },
-            badges: ['Light/Dark 2.5D SVG', 'README.md + README.id.md', 'Progressive Drawers'],
+            badges: [
+              {en: 'Light/Dark 2.5D SVG', id: 'SVG 2.5D Terang/Gelap'},
+              {en: 'README.md + README.id.md', id: '2 Bahasa EN + ID'},
+              {en: 'Progressive Drawers', id: 'Laci Lipat Rapi'},
+            ],
+          },
+        ],
+      },
+    ],
+  },
+
+  'alamehan-explainer': {
+    slug: 'alamehan-explainer',
+    badgeVariant: 'purple',
+    category: {
+      en: '20-Second Product Story & Contrast Schematic',
+      id: 'Cerita Produk 20 Detik & Skema Kontras',
+    },
+    shortTitle: {
+      en: 'Universal 20-Second Product Story & Split-Contrast Standard',
+      id: 'Standar Cerita Produk 20 Detik & Skema Kontras Statis',
+    },
+    summary: {
+      en: 'Distills any web app, CLI, or PRD into a calm 20-second Product Story — pairing verbatim builder origin archival (Original Itch) with a static Usual Way vs. Breakthrough schematic and ST0–ST6 brevity gates.',
+      id: 'Menyuling aplikasi web, CLI, atau dokumen spesifikasi menjadi Cerita Produk 20 detik yang jernih — memadukan arsip keresahan asli pembuat (Original Itch) dengan diagram kontras Cara Umum vs. Terobosan serta gerbang kepadatan ST0–ST6.',
+    },
+    triggerExample: 'buatkan story.md (tfstory: 1) untuk produk ini',
+    whenToUse: {
+      en: 'When first-time visitors need to grasp why a product exists and what structural trade-off it eliminates in 20 seconds — without walls of documentation, single-role bias, or distracting animations.',
+      id: 'Saat pengunjung baru perlu langsung menangkap alasan hadirnya sebuah produk dan masalah struktural yang dibereskannya dalam 20 detik — tanpa tembok teks panjang, bias satu profesi, atau animasi yang memecah fokus.',
+    },
+    pillarsTitle: {
+      en: '4 Core Laws + 7 Hard Brevity Gates (ST0–ST6)',
+      id: '4 Hukum Penulisan Inti + 7 Gerbang Kepadatan (ST0–ST6)',
+    },
+    pillars: [
+      {
+        code: 'ORIGIN ST0',
+        title: {
+          en: 'Verbatim Builder Itch -> Universal Tension',
+          id: 'Catatan Keresahan Asli -> Masalah Universal',
+        },
+        desc: {
+          en: 'Preserves the builder’s raw, unedited frustration word-for-word as archival proof while distilling a universal core angle free of single-job bias.',
+          id: 'Menjaga catatan keresahan asli pembuat kata demi kata sebagai bukti otentik sekaligus menyuling sudut pandang lintas profesi yang relevan bagi semua orang.',
+        },
+      },
+      {
+        code: 'HOOK & BEATS',
+        title: {
+          en: '1-Sentence Hook + 3 Crisp Narrative Beats',
+          id: '1 Kalimat Pembuka Tajam + 3 Inti Cerita',
+        },
+        desc: {
+          en: 'Opens with real status-quo friction (never cookie-cutter "Stop..." templates or empty hype) followed by single-sentence Itch, Usual Way, and Breakthrough rows.',
+          id: 'Dibuka dengan gesekan nyata di lapangan (tanpa pola kalimat seragam atau klaim promosi kosong) diikuti masing-masing 1 kalimat Keresahan, Cara Umum, dan Terobosan.',
+        },
+      },
+      {
+        code: '3 TOPOLOGIES',
+        title: {
+          en: 'Honest Split Schematic (Hierarchy · Pipeline · Hub)',
+          id: 'Skema Kontras Jujur (Hierarki · Alur · Poros)',
+        },
+        desc: {
+          en: 'Contrasts muted status-quo friction on the left against the product’s true structural engine (branching tree, sequential stages, or 1-to-N hub) on the right.',
+          id: 'Menyandingkan kerumitan cara lama di sisi kiri dengan cara kerja struktural produk yang sesungguhnya (pohon cabang, tahapan beruntun, atau satu poros ke banyak hasil) di kanan.',
+        },
+      },
+      {
+        code: 'GATES ST1–ST6',
+        title: {
+          en: 'Strict Word Budgets & Bilingual Evergreen Parity',
+          id: 'Batas Kata Ketat & Kesetaraan 2 Bahasa Awet',
+        },
+        desc: {
+          en: 'Enforces 8–30 word single-sentence caps, 34–52 char schematic fit, zero volatile years/version numbers, and natural English + Indonesian parity.',
+          id: 'Mengunci batas 8–30 kata satu kalimat, ukuran label skema anti-potong di layar kecil, bebas angka tahun/versi yang cepat basi, serta bahasa Inggris & Indonesia alami.',
+        },
+      },
+    ],
+    outlineId: [
+      '1. Filosofi Dasar — Kenapa Banyak Penjelasan Produk Gagal Dipahami',
+      '2. 5 Hukum Penulisan Wajib (Tanpa Bias Satu Profesi & Tanpa Hype)',
+      '3. Deteksi Otomatis Format Keluaran (Mode A tfstory: 1 vs. Mode B)',
+      '4. 7 Gerbang Batas Kata & Kepadatan (ST0–ST6)',
+      '5. Templat Resmi Kapsul story.md (tfstory: 1)',
+      '6. Urutan Kerja Saat Dijalankan pada Satu atau Banyak Produk',
+    ],
+    scenarios: [
+      {
+        id: 'explainer-story',
+        tabLabel: {
+          en: 'Distill Complex PRD into a 20-Second Product Story',
+          id: 'Suling PRD Panjang Jadi Cerita Produk 20 Detik',
+        },
+        beforeTurns: {
+          en: 'Vague tagline or 5-page essay',
+          id: 'Slogan kabur atau esai panjang',
+        },
+        afterTurns: {
+          en: '20s schematic + ST0–ST6 pass',
+          id: 'Skema 20 detik + lulus ST0–ST6',
+        },
+        before: [
+          {
+            role: {en: 'You', id: 'Kamu'},
+            tone: 'user-raw',
+            text: {
+              en: 'Create a quick product overview from our PRD so visitors immediately get what this app does.',
+              id: 'Buatkan ringkasan produk dari PRD ini supaya pengunjung baru langsung paham gunanya.',
+            },
+          },
+          {
+            role: {en: 'Generic AI', id: 'AI Biasa'},
+            tone: 'ai-bad',
+            text: {
+              en: 'Writes promotional clichés ("revolutionary all-in-one platform"), leaks internal architecture acronyms, and dumps four long paragraphs in one language.',
+              id: 'Menulis kalimat brosur klise ("platform revolusioner serbabisa"), membocorkan singkatan teknis internal, dan menumpuk empat paragraf panjang yang melelahkan.',
+            },
+          },
+        ],
+        after: [
+          {
+            role: {en: 'You', id: 'Kamu'},
+            tone: 'user-cmd',
+            text: {
+              en: 'Use alamehan-explainer to craft story.md from this PRD and FLOWS.',
+              id: 'Gunakan alamehan-explainer untuk menyusun story.md dari PRD dan FLOWS ini.',
+            },
+          },
+          {
+            role: {
+              en: 'alamehan-explainer · Verified 20s Product Story',
+              id: 'alamehan-explainer · Cerita Produk 20 Detik Teruji',
+            },
+            tone: 'ai-good',
+            text: {
+              en: 'Archives your verbatim Original Itch, selects the honest topology (Hierarchy / Pipeline / Hub), writes a high-tension 1-sentence hook + 3 single-sentence beats + 4 cross-role pills in EN & ID, and passes ST0–ST6.',
+              id: 'Mengarsipkan catatan Original Itch asli, memilih topologi skema paling jujur (Hierarki / Alur / Poros), merangkai 1 kalimat pembuka tajam + 3 inti cerita + 4 pil skenario lintas peran dalam EN & ID, serta lulus penuh ST0–ST6.',
+            },
+            badges: [
+              {en: 'Verbatim Origin (ST0)', id: 'Arsip Asli (ST0)'},
+              {en: 'Static Contrast Schematic', id: 'Skema Kontras Tenang'},
+              {en: 'Bilingual EN + ID', id: 'Dwibahasa EN + ID'},
+            ],
           },
         ],
       },
@@ -579,6 +787,7 @@ export function resolveSkillShowcase(skill: ParsedSkillRecord): SkillShowcaseMet
       id: 'Bagian Inti di Dalam SKILL.md',
     },
     pillars: autoPillars,
+    outlineId: skill.headings.map(h => h.text),
     scenarios: [
       {
         id: `${skill.slug}-default`,
@@ -620,7 +829,10 @@ export function resolveSkillShowcase(skill: ParsedSkillRecord): SkillShowcaseMet
               en: skill.description || 'Executes the complete self-contained workflow consistently from a single SKILL.md file.',
               id: skill.description || 'Menjalankan seluruh standar kerja secara konsisten dari satu file SKILL.md mandiri.',
             },
-            badges: ['1 Skill = 1 SKILL.md', `${skill.lineCount} lines`],
+            badges: [
+              {en: '1 Skill = 1 SKILL.md', id: '1 Skill = 1 SKILL.md'},
+              {en: `${skill.lineCount} lines`, id: `${skill.lineCount} baris`},
+            ],
           },
         ],
       },

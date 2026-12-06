@@ -16,7 +16,7 @@
   </p>
 </div>
 
-> ⚡ Single-file playbooks that guide AI agents to challenge ideas, ship clean craft, untangle repos & write clear docs — crafted by @alamehan
+> ⚡ Single-file playbooks that guide AI agents to challenge ideas, ship clean craft, untangle repos & distill clear product stories and docs — crafted by @alamehan
 >
 > `ai-agents` `agent-skills` `prompt-engineering` `claude-code` `cursor` `antigravity` `developer-tools` `software-quality`
 
@@ -24,7 +24,7 @@
 
 ## Why Mehan Skills Exists
 
-Every time you start a new project or open a fresh AI chat session, repeating the same standards — how an idea should be challenged without bias, how interfaces and code should follow your official design system end to end, how a messy repository should be untangled safely, or how documentation should speak clearly to both everyday readers and engineers — takes time and easily drifts when those instructions only live inside old conversations.
+Every time you start a new project or open a fresh AI chat session, repeating the same standards — how an idea should be challenged without bias, how interfaces and code should follow your official design system end to end, how a messy repository should be untangled safely, or how product stories and documentation should speak clearly to both everyday readers and engineers — takes time and easily drifts when those instructions only live inside old conversations.
 
 **Mehan Skills** turns repeatable Product Design and Product Engineering workflows by **[M. Raihan Rafiiful Allaam (@alamehan)](https://alamehan.github.io)** into **self-contained, single-file playbooks**, accompanied by an interactive **[Mehan Skills Studio](https://alamehan.github.io/mehan-skills/)** (also available 100% offline as **[SKILLS.html](./SKILLS.html)**) built atop **[Mehan Design System](https://alamehan.github.io/mehan-design-system/)**.
 
@@ -46,7 +46,7 @@ Every time you start a new project or open a fresh AI chat session, repeating th
 - **One Portable File Per Skill:** Every playbook lives completely inside a single Markdown file with all rules, visual templates, and quality checks included — zero installation or external dependencies required to use the skills.
 - **Interactive Multi-Skill Studio (Web & Offline):** Browse every skill in English or Indonesian, switch between crisp Light and Dark modes, inspect section outlines, and test real Before vs. After scenarios with a clean presentation stage.
 - **End-to-End Product & Engineering Rigor:** Guides AI assistants to challenge ideas honestly, separate real user value from feature bloat, build through official design-system pipelines, trace root-cause bugs, and verify releases with fresh eyes.
-- **Safe Repo Tidying & Welcoming Documentation:** Untangles messy project folders without breaking builds or tests, and crafts warm bilingual project front doors with authentic designer typography.
+- **Safe Repo Tidying, 20-Second Product Stories & Welcoming Docs:** Untangles messy project folders without breaking builds or tests, distills complex specs into calm 20-second split-contrast product stories, and crafts warm bilingual project front doors with authentic designer typography.
 
 ---
 
@@ -112,7 +112,7 @@ flowchart LR
 <details>
 <summary><strong>🧭 Studio Development &amp; Authoring Rules</strong></summary>
 
-- **Zero-Drift Skill Addition:** Add `skills/<new-slug>/SKILL.md`, list it in `README.md` & `README.id.md`, and run `pnpm verify` — `virtual:mehan-skills` auto-discovers it across all Studio views and tests.
+- **Zero-Drift Skill Addition:** Add `skills/<new-slug>/SKILL.md`, register its bilingual (`EN` & `ID`) showcase entry in `src/data/skillShowcaseMeta.ts`, list it in `README.md` & `README.id.md`, and run `pnpm verify` — `virtual:mehan-skills` auto-discovers Git-tracked skills across all Studio views and enforces full bilingual & hygiene gates.
 - **Portable Paths & Clean Hygiene:** Snippets use `$PWD` and `$HOME` rather than machine-specific drive paths. See [`AGENTS.md`](./AGENTS.md) and [`CLAUDE.md`](./CLAUDE.md) for full details.
 
 </details>

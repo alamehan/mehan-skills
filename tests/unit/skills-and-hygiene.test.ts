@@ -3,10 +3,15 @@ import path from 'node:path';
 import {describe, expect, it} from 'vitest';
 import {
   extractFenceSafeHeadings,
+  listCanonicalSkillSlugs,
   loadSkillsVaultFromDisk,
   parseSkillFrontmatter,
 } from '../../vite-skills-plugin.ts';
-import {resolveSkillShowcase} from '../../src/data/skillShowcaseMeta.ts';
+import {
+  CURATED_SKILL_META,
+  resolveSkillShowcase,
+  type BiText,
+} from '../../src/data/skillShowcaseMeta.ts';
 
 const repoRoot = path.resolve(import.meta.dirname, '../..');
 
@@ -35,11 +40,85 @@ describe('Mehan Skills Vault — 1:1 Skill Bijection, Fence-Safe Parser & Public
         expect(h.text).not.toMatch(/Windows PowerShell|macOS \/ Linux/i);
       }
 
-      // Ensure Studio showcase resolver works cleanly on every skill
+      // Ensure Studio showcase resolver has a MANDATORY curated bilingual (EN !== ID) entry for every tracked skill
+      const curated = CURATED_SKILL_META[skill.slug];
+      expect(
+        curated,
+        `Missing mandatory curated bilingual showcase entry CURATED_SKILL_META["${skill.slug}"] in src/data/skillShowcaseMeta.ts`,
+      ).toBeDefined();
+
       const meta = resolveSkillShowcase(skill);
       expect(meta.slug).toBe(skill.slug);
       expect(meta.pillars.length).toBeGreaterThanOrEqual(3);
       expect(meta.scenarios.length).toBeGreaterThanOrEqual(1);
+
+      const assertDistinctBiText = (bi: BiText, label: string, allowSameCommand = false) => {
+        expect(bi.en.trim().length, `${skill.slug} ${label}.en is empty`).toBeGreaterThan(0);
+        expect(bi.id.trim().length, `${skill.slug} ${label}.id is empty`).toBeGreaterThan(0);
+        if (!allowSameCommand) {
+          expect(
+            bi.id.trim().toLowerCase(),
+            `${skill.slug} ${label} has untranslated EN === ID copy: "${bi.en}"`,
+          ).not.toBe(bi.en.trim().toLowerCase());
+        }
+        expect(
+          bi.id.trim(),
+          `${skill.slug} ${label}.id fell back to raw English frontmatter description`,
+        ).not.toBe(skill.description.trim());
+        expect(
+          bi.id.trim(),
+          `${skill.slug} ${label}.id fell back to raw English H1 title`,
+        ).not.toBe(skill.title.trim());
+      };
+
+      assertDistinctBiText(meta.category, 'category');
+      assertDistinctBiText(meta.shortTitle, 'shortTitle');
+      assertDistinctBiText(meta.summary, 'summary');
+      assertDistinctBiText(meta.whenToUse, 'whenToUse');
+      assertDistinctBiText(meta.pillarsTitle, 'pillarsTitle');
+
+      meta.pillars.forEach((p, idx) => {
+        assertDistinctBiText(p.title, `pillars[${idx}].title`);
+        assertDistinctBiText(p.desc, `pillars[${idx}].desc`);
+      });
+
+      expect(
+        meta.outlineId.length,
+        `${skill.slug} outlineId length (${meta.outlineId.length}) must match H2/H3 headings count (${skill.headings.length})`,
+      ).toBe(skill.headings.length);
+      meta.outlineId.forEach((idHeading, hIdx) => {
+        const enHeading = skill.headings[hIdx]!.text.trim();
+        expect(idHeading.trim().length, `${skill.slug} outlineId[${hIdx}] is empty`).toBeGreaterThan(0);
+        expect(
+          idHeading.trim().toLowerCase(),
+          `${skill.slug} outlineId[${hIdx}] is untranslated ("${enHeading}")`,
+        ).not.toBe(enHeading.toLowerCase());
+      });
+
+      meta.scenarios.forEach((sc, sIdx) => {
+        assertDistinctBiText(sc.tabLabel, `scenarios[${sIdx}].tabLabel`);
+        assertDistinctBiText(sc.beforeTurns, `scenarios[${sIdx}].beforeTurns`, sc.beforeTurns.en.startsWith('playbook '));
+        assertDistinctBiText(sc.afterTurns, `scenarios[${sIdx}].afterTurns`, sc.afterTurns.en.startsWith('playbook '));
+        sc.before.forEach((m, mIdx) => {
+          assertDistinctBiText(m.role, `scenarios[${sIdx}].before[${mIdx}].role`);
+          assertDistinctBiText(m.text, `scenarios[${sIdx}].before[${mIdx}].text`);
+        });
+        sc.after.forEach((m, mIdx) => {
+          assertDistinctBiText(m.role, `scenarios[${sIdx}].after[${mIdx}].role`, m.role.en === skill.slug);
+          assertDistinctBiText(
+            m.text,
+            `scenarios[${sIdx}].after[${mIdx}].text`,
+            /^playbook\s+\d+$/.test(m.text.en.trim()),
+          );
+          (m.badges ?? []).forEach((b, bIdx) => {
+            assertDistinctBiText(
+              b,
+              `scenarios[${sIdx}].after[${mIdx}].badges[${bIdx}]`,
+              b.en === '1 Skill = 1 SKILL.md',
+            );
+          });
+        });
+      });
     }
   });
 
@@ -131,6 +210,12 @@ describe('Mehan Skills Vault — 1:1 Skill Bijection, Fence-Safe Parser & Public
       'test-results',
       'playwright-report',
     ]);
+    const trackedSkillSlugs = new Set(listCanonicalSkillSlugs(repoRoot));
+    const untrackedSkillSlugs = fs
+      .readdirSync(skillsDir, {withFileTypes: true})
+      .filter(d => d.isDirectory() && !d.name.startsWith('.') && !trackedSkillSlugs.has(d.name))
+      .map(d => d.name);
+
     const textExts = new Set(['.md', '.ts', '.tsx', '.mjs', '.js', '.json', '.yml', '.yaml', '.css', '.svg', '.html']);
 
     function walk(dir: string): string[] {
@@ -139,6 +224,12 @@ describe('Mehan Skills Vault — 1:1 Skill Bijection, Fence-Safe Parser & Public
         if (skipDirs.has(entry.name)) continue;
         const full = path.join(dir, entry.name);
         if (entry.isDirectory()) {
+          if (
+            path.resolve(dir) === path.resolve(skillsDir) &&
+            !trackedSkillSlugs.has(entry.name)
+          ) {
+            continue;
+          }
           out.push(...walk(full));
         } else if (
           textExts.has(path.extname(entry.name)) &&
@@ -151,13 +242,43 @@ describe('Mehan Skills Vault — 1:1 Skill Bijection, Fence-Safe Parser & Public
     }
 
     const filesToScan = walk(repoRoot);
-    expect(fs.existsSync(path.join(repoRoot, 'SKILLS.html'))).toBe(true);
+    const skillsHtmlPath = path.join(repoRoot, 'SKILLS.html');
+    expect(fs.existsSync(skillsHtmlPath)).toBe(true);
     expect(fs.existsSync(path.join(repoRoot, 'assets', 'og-cover.png'))).toBe(true);
+
+    const skillsHtmlRaw = fs.readFileSync(skillsHtmlPath, 'utf8');
+    for (const skill of vault.skills) {
+      const meta = resolveSkillShowcase(skill);
+      expect(skillsHtmlRaw, `SKILLS.html is stale and missing "${skill.slug}"`).toContain(skill.slug);
+      expect(
+        skillsHtmlRaw,
+        `SKILLS.html is stale and missing Indonesian shortTitle for "${skill.slug}"`,
+      ).toContain(meta.shortTitle.id);
+    }
+    for (const untracked of untrackedSkillSlugs) {
+      expect(
+        skillsHtmlRaw.includes(`"${untracked}"`) || skillsHtmlRaw.includes(`skills/${untracked}`),
+        `Untracked local skill "${untracked}" leaked into SKILLS.html`,
+      ).toBe(false);
+    }
+
     const distDir = path.join(repoRoot, 'dist');
     if (fs.existsSync(distDir)) {
       expect(fs.existsSync(path.join(distDir, 'index.html'))).toBe(true);
       expect(fs.existsSync(path.join(distDir, '.nojekyll'))).toBe(true);
       expect(fs.existsSync(path.join(distDir, 'assets', 'og-cover.png'))).toBe(true);
+      for (const skill of vault.skills) {
+        expect(
+          fs.existsSync(path.join(distDir, 'skills', skill.slug, 'SKILL.md')),
+          `dist/skills/${skill.slug}/SKILL.md missing — run pnpm build`,
+        ).toBe(true);
+      }
+      for (const untracked of untrackedSkillSlugs) {
+        expect(
+          fs.existsSync(path.join(distDir, 'skills', untracked)),
+          `Untracked local skill "${untracked}" leaked into dist/skills/`,
+        ).toBe(false);
+      }
     }
 
     for (const full of filesToScan) {

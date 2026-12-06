@@ -58,7 +58,7 @@ export function SetupView({
         {
           code: 'RULE 03',
           title: 'Kesetaraan Katalog 2 Bahasa & Verifikasi Studio',
-          desc: 'Saat skill baru ditambahkan, perbarui README.md & README.id.md lalu jalankan pnpm verify — Studio dan tes otomatis memetakan skill baru tanpa rakitan manual.',
+          desc: 'Saat skill baru ditambahkan, daftarkan terjemahan EN & ID-nya di skillShowcaseMeta.ts, perbarui README.md & README.id.md, lalu jalankan pnpm verify.',
         },
       ]
     : [
@@ -75,7 +75,7 @@ export function SetupView({
         {
           code: 'RULE 03',
           title: 'Bilingual Catalog Parity & Studio Verification',
-          desc: 'Whenever adding a skill, list it in README.md & README.id.md and run pnpm verify — virtual:mehan-skills updates the Studio catalog & outline automatically.',
+          desc: 'Whenever adding a skill, add its curated EN & ID showcase entry in skillShowcaseMeta.ts, list it in README.md & README.id.md, and run pnpm verify.',
         },
       ];
 

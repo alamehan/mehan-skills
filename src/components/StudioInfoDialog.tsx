@@ -166,8 +166,8 @@ export function StudioInfoDialog({
                 </HStack>
                 <Text>
                   {isId
-                    ? 'Mehan Skills adalah rumah terbuka untuk seluruh panduan kerja agen AI satu-file (@alamehan). Setiap skill merangkum standar uji ide bebas bias, kepatuhan Design System, perapihan repositori aman, hingga dokumentasi dwibahasa ke dalam satu file SKILL.md mandiri yang langsung berjalan di mana saja.'
-                    : 'Mehan Skills is the open home for portable single-file AI agent playbooks (@alamehan). Every skill distills anti-bias ideation, Design System discipline, safe repository untangling, and bilingual documentation into one self-contained SKILL.md that works anywhere.'}
+                    ? 'Mehan Skills adalah rumah terbuka untuk seluruh panduan kerja agen AI satu-file (@alamehan). Setiap skill merangkum standar uji ide bebas bias, kepatuhan Design System, perapihan repositori aman, cerita produk 20 detik, hingga dokumentasi dwibahasa ke dalam satu file SKILL.md mandiri yang langsung berjalan di mana saja.'
+                    : 'Mehan Skills is the open home for portable single-file AI agent playbooks (@alamehan). Every skill distills anti-bias ideation, Design System discipline, safe repository untangling, 20-second product stories, and bilingual documentation into one self-contained SKILL.md that works anywhere.'}
                 </Text>
                 <ol className="mh-info-steps">
                   <li>

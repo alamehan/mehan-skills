@@ -16,7 +16,7 @@
   </p>
 </div>
 
-> ⚡ Playbook satu-file yang memandu AI menguji ide bebas bias, menjaga kualitas kode, merapikan repo & menulis dokumentasi — crafted by @alamehan
+> ⚡ Playbook satu-file yang memandu AI menguji ide bebas bias, menjaga kualitas kode, merapikan repo & menyusun cerita produk serta dokumentasi — crafted by @alamehan
 >
 > `ai-agents` `agent-skills` `prompt-engineering` `claude-code` `cursor` `antigravity` `developer-tools` `software-quality`
 
@@ -24,7 +24,7 @@
 
 ## Kenapa Mehan Skills Dibuat
 
-Setiap kali memulai proyek baru atau membuka sesi obrolan AI baru, mengulang standar kerja yang sama — bagaimana menguji ide agar bebas bias dan tidak kebablasan, memastikan tampilan dan kode patuh pada sistem desain resmi, merapikan struktur folder tanpa merusak fitur yang sudah jalan, hingga menyelaraskan seluruh dokumentasi sebelum rilis — memakan banyak waktu dan rawan melenceng kalau aturannya hanya tersimpan di riwayat obrolan lama.
+Setiap kali memulai proyek baru atau membuka sesi obrolan AI baru, mengulang standar kerja yang sama — bagaimana menguji ide agar bebas bias dan tidak kebablasan, memastikan tampilan dan kode patuh pada sistem desain resmi, merapikan struktur folder tanpa merusak fitur yang sudah jalan, hingga merangkum cerita produk 20 detik dan menyelaraskan dokumentasi sebelum rilis — memakan banyak waktu dan rawan melenceng kalau aturannya hanya tersimpan di riwayat obrolan lama.
 
 **Mehan Skills** merangkum alur kerja Product Design dan Product Engineering dari **[M. Raihan Rafiiful Allaam (@alamehan)](https://alamehan.github.io)** ke dalam **buku panduan satu file yang praktis**, didampingi **[Mehan Skills Studio](https://alamehan.github.io/mehan-skills/)** interaktif (tersedia juga 100% offline lewat **[SKILLS.html](./SKILLS.html)**) yang dibangun resmi di atas **[Mehan Design System](https://alamehan.github.io/mehan-design-system/)**.
 
@@ -46,7 +46,7 @@ Setiap kali memulai proyek baru atau membuka sesi obrolan AI baru, mengulang sta
 - **Murni Satu File Utuh per Skill:** Setiap panduan tersimpan lengkap di dalam satu file Markdown berisi aturan kerja, cetakan visual, hingga langkah pengecekan — bisa langsung dipakai tanpa instalasi tambahan.
 - **Studio Interaktif Lintas Semua Skill (Web & Offline):** Jelajahi seluruh skill dalam Bahasa Indonesia atau Inggris, nyaman di mode Terang maupun Gelap, lengkap dengan daftar isi per bab dan simulasi perbandingan Before vs. After.
 - **Kualitas Produk & Rekayasa dari Hulu ke Hilir:** Memandu asisten AI menguji ide secara jujur, memisahkan nilai nyata dari fitur berlebih, membangun lewat jalur komponen resmi, melacak akar masalah, dan memeriksa rilis dengan kacamata segar.
-- **Perapihan Proyek Aman & Dokumentasi Ramah:** Menata ulang folder repositori yang kusut tanpa mematahkan aplikasi serta merancang halaman depan proyek dua bahasa dengan tipografi desainer asli.
+- **Perapihan Proyek Aman, Cerita Produk 20 Detik & Dokumentasi Ramah:** Menata ulang folder repositori yang kusut tanpa mematahkan aplikasi, menyuling spesifikasi panjang menjadi skema kontras produk 20 detik, serta merancang halaman depan proyek dua bahasa dengan tipografi desainer asli.
 
 ---
 
@@ -112,7 +112,7 @@ flowchart LR
 <details>
 <summary><strong>🧭 Pengembangan Studio &amp; Aturan Penambahan Skill</strong></summary>
 
-- **Tambah Skill Baru Tanpa Ribet (*Zero-Drift*):** Buat `skills/<slug-baru>/SKILL.md`, cantumkan di `README.md` & `README.id.md`, lalu jalankan `pnpm verify` — `virtual:mehan-skills` otomatis menampilkannya di seluruh tampilan Studio dan tes.
+- **Tambah Skill Baru Tanpa Ribet (*Zero-Drift*):** Buat `skills/<slug-baru>/SKILL.md` (`git add`), daftarkan ringkasan & simulasi dwibahasa (`EN` & `ID`) di `src/data/skillShowcaseMeta.ts`, cantumkan di `README.md` & `README.id.md`, lalu jalankan `pnpm verify` — `virtual:mehan-skills` otomatis memetakan seluruh skill terlacak Git beserta tes paritas bahasanya.
 - **Bebas Path Spesifik Perangkat:** Semua contoh perintah memakai `$PWD` dan `$HOME`. Lihat [`AGENTS.md`](./AGENTS.md) dan [`CLAUDE.md`](./CLAUDE.md) untuk panduan lengkap.
 
 </details>
