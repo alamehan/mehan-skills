@@ -34,7 +34,7 @@
   ],
   "dependencies": {
     "@astryxdesign/core": "0.7.17",
-    "@mehan/astryx": "https://github.com/alamehan/mehan-design-system/raw/main/release/mehan-astryx-1.0.0.tgz",
+    "@mehan/astryx": "https://github.com/alamehan/mehan-design-system/raw/main/release/mehan-astryx.tgz",
     "@stylexjs/stylex": "^0.19.1",
     "lucide-react": "^1.66.0",
     "react": "19.1.0",
